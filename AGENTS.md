@@ -172,3 +172,13 @@
 - Publish: `npm publish --access public --otp="<otp>"` (run from the package dir).
 - Verify without local npmrc side effects: `npm view <pkg> version --userconfig "$(mktemp)"`.
 - Kill the tmux session after publish.
+
+## Cursor Cloud specific instructions
+
+- **Bun** must be on `$PATH` (`~/.bun/bin`). The VM snapshot includes it; if missing, install via `curl -fsSL https://bun.sh/install | bash` and `export PATH="$HOME/.bun/bin:$PATH"`.
+- Standard dev commands (see "Build, Test, and Development Commands" above): `pnpm install`, `pnpm check`, `pnpm test`, `pnpm build`.
+- **Gateway dev mode** (channels skipped): `OPENCLAW_GATEWAY_TOKEN=dev-test pnpm gateway:dev`. Starts on `ws://127.0.0.1:19001`. No external services or databases required.
+- `pnpm test` runs three parallel vitest configs (unit, extensions, gateway). All tests are self-contained — no API keys or external services needed for the default test suite.
+- `pnpm openclaw doctor` is a quick smoke test to verify the CLI works end-to-end.
+- The `core-js` build script warning from `pnpm install` is expected and harmless (handled by `pnpm.onlyBuiltDependencies`).
+- No `.env` file is needed for dev/test; `.env.example` is Twilio-specific and optional.
